@@ -3,9 +3,9 @@
   "ledger_id": "governed-research-workflow-capability-truth-ledger",
   "ledger_status": "release_source_prepared",
   "release_context": {
-    "source_release_version": "v1.21.2",
+    "source_release_version": "v1.22.0",
     "historical_public_baseline": "v1.19.0",
-    "live_release_identity_rule": "This v1.21.2 source updates only the exact compatible Workspace Framework release to v0.6.0 while retaining v1.21.1 Study-root naming, v1.21 manuscript-writing guidance, bounded v1.20 Study-status reconciliation, and the v1.19.1 runtime-packaging correction source derived from immutable public v1.19.0. It does not invoke the Framework placement audit. A selected public version is verified only from its exact annotated tag and matching GitHub Release; this source does not itself prove a hosted release, installed runtime, Study status, Research Program membership, repository existence, privacy or rights decision, human acceptance, scientific fact, governance condition, promotion, or C4 authorization."
+    "live_release_identity_rule": "This v1.22.0 source extends the v1.21.2 lifecycle with a prediction overlay and joint review profile. Framework v0.6.0 compatibility is unchanged. Only an exact annotated tag and matching GitHub Release verify public availability; installation and C4 are separate."
   },
   "target_claim_scope": "The public_claim_status field records admitted historical scopes, the frozen v1.0.0 public interface contract, and separately tracked versioned source scopes. Admission and source verification are not public availability, a hosted Release, or installed runtime identity; selected-version availability requires a matching immutable tag and GitHub Release. Historical facts are not automatic admissions for later capabilities.",
   "claim_admission_rule": "A capability may be described as admitted for a named release scope only when its record is verified, admitted for that scope, and has an accountable-human approval reference. Admission alone does not prove a local installation, runtime identity, hosted Release, or authorize a future C4 decision.",
@@ -1514,6 +1514,70 @@
       "claim_surfaces": ["README.md", "ROADMAP.md", "SKILL.md", "PUBLIC_BOUNDARY.md", "references/paper-repository-standard.md"],
       "contradiction_refusal": "Forbid export, repository, rights, privacy, authorship, reproducibility, citation, release, archive, or installation claims when the exact Study/output, approved scope, candidate inventory, human decisions, validation evidence, selected version identity, or required fact is missing, conflicting, stale, or unknown.",
       "limitations_and_next_action": "Admitted only for the proposed v1.18.0 source scope. Automated validation is supporting evidence only. The capability does not establish a real candidate, privacy or rights clearance, scientific reproducibility, human approval, exact candidate commit, hosted tag, matching GitHub Release, installed runtime, remote CI evidence, or C4 authorization. Public availability requires the exact annotated tag and matching GitHub Release."
+    },
+    {
+      "capability_id": "GRW-CAP-270-01",
+      "public_name": "Clinical Prediction Lifecycle Guidance and Review Profile",
+      "capability_class": "profile",
+      "implementation_status": "verified",
+      "release_disposition": "admitted",
+      "public_claim_status": "permitted",
+      "promise": "Within existing stages the assistant is instructed to recognize individual clinical prediction tasks, use relevant branches and propose checks. An explicitly selected plan supports dependency, task, feature and check metadata validation.",
+      "non_promise": "No autonomous discovery, diagnosis, monitoring, model training, data access, specialist approval, scientific validation, clinical deployment or release authority.",
+      "approval_owner": "accountable_human",
+      "interface": {
+        "status": "present",
+        "paths": [
+          "SKILL.md",
+          "references/clinical-prediction.md",
+          "references/clinical-prediction-design.md",
+          "references/clinical-prediction-evaluation.md",
+          "references/clinical-prediction-review.md",
+          "assets/clinical-prediction-worksheet.md",
+          "assets/clinical-prediction-plan.example.json",
+          "system/09_schemas_records_and_templates/joint_review_plan.schema.json",
+          "scripts/validate_joint_review_plan.py",
+          "tests/test_clinical_prediction.py"
+        ],
+        "identifiers": [
+          "GRW-CAP-270-01",
+          "clinical_prediction_v1",
+          "joint-review-plan"
+        ]
+      },
+      "profile_scope": "both",
+      "data_and_external_boundary": [
+        "no_data_access",
+        "metadata_only",
+        "synthetic_only",
+        "no_external_service_action"
+      ],
+      "evidence": {
+        "status": "verified",
+        "references": [
+          {
+            "kind": "test",
+            "path": "tests/test_clinical_prediction.py",
+            "identifier": "ClinicalPredictionTests"
+          }
+        ]
+      },
+      "version": {
+        "introduced_version": "v1.22.0",
+        "last_verified_release": null,
+        "target_release": "v1.22.0"
+      },
+      "prior_release_history": [],
+      "approval_reference": "Accountable human approved the bounded prediction overlay, integration with existing stages and versioned delivery scope in Goal V1.0. Exact C4 authorization is separate.",
+      "claim_surfaces": [
+        "README.md",
+        "ROADMAP.md",
+        "PUBLIC_BOUNDARY.md",
+        "SKILL.md",
+        "references/clinical-prediction.md"
+      ],
+      "contradiction_refusal": "Do not assert profile selection, permission, adequate validation, utility or delivery from a prompt, checklist, structural pass or unconfirmed evidence.",
+      "limitations_and_next_action": "Synthetic structural checks only. Human scope and evidence decisions remain separate. Verify exact release, adoption and actual assistant behavior independently."
     }
   ]
 }

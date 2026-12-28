@@ -1,5 +1,10 @@
 # Future-Study Lifecycle, Design, Governance, And Analysis State
 
+After navigation and the applicable human gates, recognize clinical prediction
+work within these same stages using [the prediction overlay](../../references/clinical-prediction.md)
+when admitted. It is not a new lifecycle, automatic profile selection, or
+permission to change a prior decision.
+
 This module surface routes the generic eleven-stage future-Study lifecycle and
 the four independent declared-metadata records. It is read only for an
 explicitly requested lifecycle, design-classification, governance-readiness, or

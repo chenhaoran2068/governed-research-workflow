@@ -10,10 +10,12 @@ evaluate a result, or establish that any package is accepted.
 Before deciding an order, record the selected research/reporting profile and
 the accountable-human decision reference. A study may require a specialist
 profile because of its design, purpose, evidence source, or external reporting
-requirements. This v1 route supplies one default profile only:
-`observational_empirical_original_research_v1`.
+requirements. The default remains `observational_empirical_original_research_v1`.
+When GRW-CAP-270-01 is admitted and explicitly selected for eligible
+observational prediction work, use [the prediction order](clinical-prediction-review.md)
+and schema version 1.1.0. Both original routes keep schema version 1.0.0.
 
-When that default does not fit, record
+When neither reviewed profile fits, record
 `additional_review_profile_required` and stop at a placeholder. Do not force
 the R0-R10 order onto trials, causal-effect studies, prediction or diagnostic
 model development, systematic reviews, qualitative research, methods papers,

@@ -1,5 +1,13 @@
 # Public Boundary
 
+## Clinical Prediction
+
+`GRW-CAP-270-01` provides original, general guidance, publication pointers,
+a blank worksheet, a synthetic example and a named-file metadata check.
+It does not include the private reference library, article copies, case
+records, fitted models or real plans. It does not select a profile, verify
+evidence, authorize study changes, issue alerts or provide clinical advice.
+
 ## Study-Status Snapshot Material
 
 `GRW-CAP-250-01` adds a blank Study-status snapshot, an 11-stage catalogue, a

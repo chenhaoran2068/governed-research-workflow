@@ -27,6 +27,10 @@ laboratory research, and specialist designs need separate modules.
 
 ## Eleven Stages
 
+For eligible clinical prediction work after the navigator decision, use the
+[stage-specific overlay](clinical-prediction.md) when GRW-CAP-270-01 is
+admitted. Add checks inside these stages without a second lifecycle.
+
 1. Clarify whether the request is a discussion, an existing-Study continuation,
    or a new Study intake.
 2. Confirm collaboration mode, candidate workspace, and stop boundaries before

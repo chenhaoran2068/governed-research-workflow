@@ -1,0 +1,177 @@
+{
+  "record_type": "joint_review_plan",
+  "schema_version": "1.1.0",
+  "plan_id": "synthetic-clinical-prediction",
+  "plan_status": "draft",
+  "profile": {
+    "route_status": "selected",
+    "route": "clinical_prediction_v1",
+    "profile_selection_human_decision_reference": "synthetic/example-only.json#profile",
+    "reporting_guidance": {
+      "identifier": "TRIPOD+AI",
+      "status": "candidate"
+    },
+    "specialist_profile_need": null
+  },
+  "prediction": {
+    "target": "prognosis",
+    "tasks": [
+      "development",
+      "external_evaluation"
+    ],
+    "features": [
+      "repeated",
+      "alerts",
+      "multiple_sources",
+      "machine_learning"
+    ],
+    "checks": {
+      "target_timing": "pending",
+      "risk_set": "pending",
+      "outcome_observation": "pending",
+      "input_availability": "pending",
+      "partition_integrity": "pending",
+      "missing_inputs": "pending",
+      "source_mapping": "pending",
+      "development_information": "pending",
+      "internal_validation": "pending",
+      "tuning_isolation": "pending",
+      "untouched_evaluation": "pending",
+      "precision": "pending",
+      "performance": "pending",
+      "applicability": "pending",
+      "clinical_claims": "pending",
+      "alarm_accounting": "pending"
+    }
+  },
+  "review_packages": [
+    {
+      "package_id": "R0",
+      "purpose": "Select the profile",
+      "action": "Record the human selection and reporting context",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "R1",
+      "purpose": "Review scope and protocol",
+      "action": "Compare permissions, decisions and freeze",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "P1",
+      "purpose": "Verify risk-set eligibility",
+      "action": "Trace event onset, recovery, recurrence and competing events",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "P2",
+      "purpose": "Review partition and input timing",
+      "action": "Check late values, repeated patients and source mapping",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "R2",
+      "purpose": "Trace implementation and QA",
+      "action": "Link the implementation to the run and its checks",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "P3",
+      "purpose": "Check validation evidence",
+      "action": "Account for tuning, precision and original model predictions",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "P4",
+      "purpose": "Limit clinical claims",
+      "action": "Reconcile timely events and alert episodes, workload and applicability",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "R3",
+      "purpose": "Identify current results",
+      "action": "Match authorized results to every evaluation",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "R4",
+      "purpose": "Reconcile Results",
+      "action": "Check prose, denominators, figures and evidence together",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": [],
+      "results_work_units": []
+    },
+    {
+      "package_id": "R5",
+      "purpose": "Check Methods",
+      "action": "Compare the plan with actual execution",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "R6",
+      "purpose": "Check interpretation",
+      "action": "Separate risk, action and impact",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "R7",
+      "purpose": "Check rationale",
+      "action": "Review need for the model",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "R8",
+      "purpose": "Check summaries",
+      "action": "Reconcile title, abstract and keywords",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "R9",
+      "purpose": "Check release materials",
+      "action": "Check citations, model access and declarations",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    },
+    {
+      "package_id": "R10",
+      "purpose": "Reconcile the package",
+      "action": "Assess changes and archive scope",
+      "status": "not_started",
+      "human_decision_reference": null,
+      "authority_references": []
+    }
+  ],
+  "reopen_events": [],
+  "scope_exclusions": [
+    "No real Study, data, execution or human decision."
+  ],
+  "uncertainties": [
+    "Synthetic example only; all checks pending."
+  ]
+}

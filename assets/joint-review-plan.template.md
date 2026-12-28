@@ -13,6 +13,11 @@ template is explanatory only.
 
 ## Package Plan
 
+For clinical_prediction_v1 follow the [prediction order](../references/clinical-prediction-review.md)
+instead, declaring the selected tasks, features and corresponding checks.
+Use schema version 1.1.0 only with that route. The ordinary blank JSON
+is version 1.0.0 and deliberately has no selected profile.
+
 For the observational empirical original-research route, list the applicable
 R0 through R10 packages in order. Record each package's purpose, planned
 action, authority references, review state, and any accountable-human decision
