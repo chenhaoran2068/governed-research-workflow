@@ -66,7 +66,10 @@ Use pending, concern, reviewed or limited. A concern is not a pass. Record
 a limitation and its downstream implications in package notes. Acceptance
 requires earlier accepted packages, supporting references and human decisions;
 conditions are not permission to proceed past an unresolved gate. Reconcile
-Results units before acceptance. A structurally valid plan can be incomplete,
+Results units before acceptance. A unit citing a display must record completed
+display reconciliation, even for parallel assembly. A text-only unit without
+a display can use not_required unless its text was provisional.
+A structurally valid plan can be incomplete,
 wrong or entirely synthetic: the checker does not resolve references or
 certify clinical validity, evidence, execution, acceptance or compliance.
 

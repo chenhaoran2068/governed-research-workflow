@@ -144,6 +144,7 @@ def prediction_issues(payload: dict[str, Any]) -> list[dict[str, str]]:
             if pid == "R4" and (not package.get("results_work_units") or any(
                 unit["status"] not in ACCEPTED_STATUSES or not unit["authority_references"]
                 or unit["display_reconciliation_status"] == "pending"
+                or (unit["display_references"] and unit["display_reconciliation_status"] != "completed")
                 for unit in package["results_work_units"]
             )):
                 issues.append(_issue("prediction_results", path, "Reconcile and substantiate each Results unit."))

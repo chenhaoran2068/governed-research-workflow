@@ -8,7 +8,9 @@
   existing review order without copying the writing or governance route.
 - Version 1.1.0 of joint review metadata is for this profile only. Existing
   1.0.0 plan routes need no migration. The named-file validator checks
-  declarations, not data or scientific adequacy. Remove unintended whitespace
+  declarations, not data or scientific adequacy. Prediction Results units
+  citing displays require completed reconciliation before R4 acceptance.
+  Remove unintended whitespace
   around references before validation.
 - Retain the exact Framework v0.6.0 integration. No new dependency, training
   service, patient access, clinical decision or autonomous deployment is added.

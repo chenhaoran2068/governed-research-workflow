@@ -146,6 +146,10 @@ class ClinicalPredictionTests(unittest.TestCase):
         self.assertFalse(self.codes())
         unit["display_reconciliation_status"] = "pending"
         self.assertIn("prediction_results", self.codes())
+        unit["display_reconciliation_status"] = "not_required"
+        self.assertIn("prediction_results", self.codes())
+        unit["display_references"] = []
+        self.assertFalse(self.codes())
         self.plan["profile"]["profile_selection_human_decision_reference"] = " ../decision.json"
         self.assertIn("unsafe_project_reference", self.codes())
 
