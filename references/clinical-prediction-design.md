@@ -70,8 +70,9 @@ also predefine the alert policy and matching described in
 
 ## Source anchors and limits
 
-[Development sample size](https://doi.org/10.1136/bmj.m441);
-[related correction, survival equation 13](https://doi.org/10.1002/sim.8409);
+[Development sample size overview](https://doi.org/10.1136/bmj.m441);
+[binary and time-to-event derivation](https://doi.org/10.1002/sim.7992)
+and [its correction to survival equation 13](https://doi.org/10.1002/sim.8409);
 [development or update](https://doi.org/10.1186/s12874-026-02856-7);
 [validation precision](https://doi.org/10.1136/bmj-2023-074821);
 [leakage](https://doi.org/10.1093/jamia/ocad178);
