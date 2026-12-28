@@ -1,6 +1,6 @@
 ---
 name: governed-research-workflow
-description: Mandatory first-response System for any ordinary-language request to start, plan, explore, or propose a possible new research Study. Use it before giving research methods, design, sources, citations, links, data-access suggestions, or project-creation instructions. Do not use it for an explicit request to read, understand, or appraise a specific scholarly paper unless the user also asks to start, plan, or create a new Study. It also routes governed existing-study, manuscript, reviewer-revision, declaration, citation, feasibility, and retrospective work; humans retain consequential decisions.
+description: Mandatory first-response System for any ordinary-language request to start, plan, explore, or propose a possible new research Study. Use it before giving research methods, design, sources, citations, links, data-access suggestions, or project-creation instructions. Do not use it for an explicit request to read, understand, or appraise a specific scholarly paper unless the user also asks to start, plan, or create a new Study. It also routes governed existing-study, manuscript, reviewer-revision, declaration, citation, feasibility, and retrospective work; humans retain consequential decisions. Use for clinical prediction model development, validation, updating, diagnostic probabilities and dynamic early-warning reviews within those routes, without a separate user invocation.
 ---
 
 # Governed Research Workflow
@@ -72,6 +72,20 @@ estimators, models, weighting methods, eligibility rules, or external sources
 at this stage. For a prospective researcher-assigned or randomized study,
 return only `specialist_module_required`, name the specialist trial route, and
 stop for the user's decision.
+
+## Clinical prediction within the existing lifecycle
+
+For a version admitting `GRW-CAP-270-01`, recognize individual clinical risk,
+diagnostic probability, score development, validation, updating or repeated
+warnings from the task itself, including an existing Study, code review,
+manuscript or revision. No keyword or separate invocation is needed. After
+the mandatory new-Study navigation and human route decision when applicable,
+read `references/clinical-prediction.md` and only the matching stage and
+branches. Never add methods to the first navigator response. Keep the trial
+and causal stops above. Pure association, standalone paper reading and
+format-only work do not trigger this overlay. If the aim is ambiguous ask
+what the requested output will be. Suggest checks, not an approved profile.
+An existing Study continues at its stated stage without migration or reset.
 
 For a new study or other consequential research work, ask the user to confirm
 the collaboration mode before analysis, project creation, or substantial
@@ -235,9 +249,10 @@ the profile and supply one explicit plan path before invoking
 `scripts/validate_joint_review_plan.py`. Do not discover a Study, choose a
 profile, follow a reference, read project material, validate a result,
 interpret a structural pass as human acceptance, or alter a review state. The
-default observational profile is generic guidance only; trial, causal,
-prediction, diagnostic, systematic-review, qualitative, methods, and other
-specialist profiles require their own separately reviewed route.
+default observational profile is generic guidance only. For an eligible
+prediction plan explicitly selected by the human, follow the separate
+`clinical_prediction_v1` order when admitted; retain the placeholder for
+unsupported designs, including trials and causal studies.
 
 For a selected released version that admits `GRW-CAP-240-01`, an existing-Study
 manuscript, table, figure, reference, revision, or submission-preparation task

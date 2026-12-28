@@ -1,5 +1,10 @@
 # Manuscript Writing And Linked Review
 
+For clinical prediction reports under GRW-CAP-270-01, retain this writing
+order. Add the [applicable performance and claim checks](clinical-prediction-evaluation.md)
+and keep original validation and subsequent updating results distinct.
+Formal profile selection is still a separate human decision.
+
 This is generic guidance for writing and reviewing a human-governed manuscript.
 It is not a journal instruction, reporting guideline, protocol, result review,
 or submission decision. Apply a current target-journal instruction and an

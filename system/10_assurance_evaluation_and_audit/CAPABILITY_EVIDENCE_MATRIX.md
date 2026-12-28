@@ -43,6 +43,11 @@ those records to expected evidence; it is not a competing capability ledger.
 | `GRW-CAP-250-01` | Accepted unpublished v1.17 candidate absorbed into v1.18.0 source scope | Blank Study-status snapshot, 11-stage catalogue, structural schema, explicit one-snapshot read-only validator, synthetic valid/invalid fixtures, no-write/CLI checks, and capability-ledger regression | Does not discover a Study, write status, perform a transition, verify a gate or reference, authorize work, or establish scientific, governance, submission, release, or runtime authority. |
 | `GRW-CAP-260-01` | C2-admitted v1.18.0 source scope | Generic paper repository standard, four profiles, blank release assets, two schemas, collision-refusing file-only builder, read-only candidate validator, synthetic boundary tests, and capability-ledger regression | Does not inspect a private Study automatically, decide rights/privacy/science, create Git metadata or a repository, publish, archive, or establish release or runtime authority. |
 
+Prediction extension: `GRW-CAP-270-01` (v1.22.0 source scope) is covered by
+`tests/test_clinical_prediction.py`: synthetic branch/check combinations,
+order, acceptance prerequisites, version isolation, named-plan CLI and
+entry references. Structural tests are not live agent evaluations.
+
 A passing test only verifies the named technical property. It does not approve
 science, clinical work, compliance, rights, a project state, a release, or a
 submission.

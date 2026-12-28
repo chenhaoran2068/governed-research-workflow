@@ -17,6 +17,8 @@ from jsonschema.exceptions import SchemaError
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = ROOT / "system" / "09_schemas_records_and_templates" / "joint_review_plan.schema.json"
 DEFAULT_PACKAGE_ORDER = tuple(f"R{index}" for index in range(11))
+PREDICTION_PROFILE = "clinical_prediction_v1"
+PREDICTION_ORDER = ("R0", "R1", "P1", "P2", "R2", "P3", "P4", *DEFAULT_PACKAGE_ORDER[3:])
 ACCEPTED_STATUSES = {"accepted", "accepted_with_conditions"}
 RESULTS_ASSEMBLY_MODES = {"display_first", "parallel", "text_provisional"}
 REFERENCE_FIELDS = {
@@ -54,7 +56,7 @@ def _issue(code: str, path: str, message: str) -> dict[str, str]:
 
 
 def is_safe_project_reference(value: Any) -> bool:
-    if not isinstance(value, str) or not value.strip():
+    if not isinstance(value, str) or not value.strip() or value != value.strip():
         return False
     if value.startswith(("/", "\\")) or re.match(r"^[A-Za-z]:", value):
         return False
@@ -79,6 +81,77 @@ def iter_references(payload: Any, path: str = "") -> Iterable[tuple[str, Any]]:
             yield from iter_references(value, f"{path}[{index}]")
 
 
+def prediction_requirements(context: dict[str, Any]) -> dict[str, set[str]]:
+    """Map a declared task combination to checks; never infer facts from a Study."""
+    required = {
+        "P1": {"target_timing"},
+        "P2": {"input_availability", "partition_integrity", "missing_inputs"},
+        "P3": {"performance"},
+        "P4": {"applicability", "clinical_claims"},
+    }
+    tasks = set(context["tasks"])
+    features = set(context["features"])
+    if context["target"] == "diagnosis":
+        required["P1"].add("reference_standard")
+    if features & {"repeated", "alerts"}:
+        required["P1"].add("risk_set")
+    if features & {"time_to_event", "competing_events", "alerts", "repeated"}:
+        required["P1"].add("outcome_observation")
+    if "multiple_sources" in features:
+        required["P2"].add("source_mapping")
+    if tasks & {"development", "update", "incremental_value"}:
+        required["P3"].update({"development_information", "internal_validation"})
+    if "external_evaluation" in tasks:
+        required["P3"].update({"untouched_evaluation", "precision"})
+    if "update" in tasks:
+        required["P3"].add("update_separation")
+    if tasks & {"comparison", "incremental_value"}:
+        required["P3"].add("comparison_fairness")
+    if "machine_learning" in features:
+        required["P3"].add("tuning_isolation")
+    if "alerts" in features:
+        required["P4"].add("alarm_accounting")
+    return required
+
+
+def prediction_issues(payload: dict[str, Any]) -> list[dict[str, str]]:
+    packages = payload["review_packages"]
+    if tuple(p["package_id"] for p in packages) != PREDICTION_ORDER:
+        return [_issue("prediction_order", "review_packages", "Use the prediction dependency order.")]
+    issues = []
+    context = payload["prediction"]
+    checks = context["checks"]
+    required = prediction_requirements(context)
+    expected = set().union(*required.values())
+    if expected != checks.keys():
+        issues.append(_issue("prediction_checks", "prediction.checks",
+                             f"Missing: {sorted(expected - checks.keys())}; unexpected: {sorted(checks.keys() - expected)}"))
+    # A draft can document concerns. It cannot silently accept their consequences.
+    upstream_open = False
+    for index, package in enumerate(packages):
+        pid = package["package_id"]
+        path = f"review_packages[{index}]"
+        accepted = package["status"] in ACCEPTED_STATUSES
+        if accepted:
+            if upstream_open or not package["authority_references"]:
+                issues.append(_issue("prediction_dependency", path, "Resolve earlier packages and cite the evidence."))
+            states = {checks.get(name) for name in required.get(pid, ())}
+            if not states <= {"reviewed", "limited"}:
+                issues.append(_issue("prediction_unresolved", path, "A required check remains open."))
+            if "limited" in states or package["status"] == "accepted_with_conditions":
+                if not any(note.strip() for note in package.get("notes", ())):
+                    issues.append(_issue("prediction_limit", path, "Record the restriction and its effect on claims."))
+            if pid == "R4" and (not package.get("results_work_units") or any(
+                unit["status"] not in ACCEPTED_STATUSES or not unit["authority_references"]
+                or unit["display_reconciliation_status"] == "pending"
+                for unit in package["results_work_units"]
+            )):
+                issues.append(_issue("prediction_results", path, "Reconcile and substantiate each Results unit."))
+        else:
+            upstream_open = True
+    return issues
+
+
 def validate_cross_fields(payload: dict[str, Any]) -> list[dict[str, str]]:
     issues: list[dict[str, str]] = []
     profile = payload.get("profile", {})
@@ -98,7 +171,7 @@ def validate_cross_fields(payload: dict[str, Any]) -> list[dict[str, str]]:
         ):
             issues.append(_issue("schema_validation", "profile", "a not_declared route must not declare a selected route, decision reference, packages, or reopen events"))
     elif route_status == "selected":
-        if route not in {"observational_empirical_original_research_v1", "additional_review_profile_required"}:
+        if route not in {"observational_empirical_original_research_v1", "additional_review_profile_required", PREDICTION_PROFILE}:
             issues.append(_issue("schema_validation", "profile.route", "a selected route must use a supported route identifier"))
         if not is_safe_project_reference(decision_reference):
             issues.append(_issue("missing_human_decision_reference", "profile.profile_selection_human_decision_reference", "a selected route requires a safe accountable-human decision reference"))
@@ -112,6 +185,8 @@ def validate_cross_fields(payload: dict[str, Any]) -> list[dict[str, str]]:
         package_ids = [package.get("package_id") for package in packages if isinstance(package, dict)]
         if package_ids != list(DEFAULT_PACKAGE_ORDER):
             issues.append(_issue("invalid_default_package_order", "review_packages", "the default route requires exactly R0 through R10 in dependency order"))
+    elif route == PREDICTION_PROFILE:
+        issues.extend(prediction_issues(payload))
     elif route == "additional_review_profile_required":
         if not isinstance(profile.get("specialist_profile_need"), str) or not profile["specialist_profile_need"].strip():
             issues.append(_issue("schema_validation", "profile.specialist_profile_need", "a specialist-route placeholder requires a stated specialist profile need"))
@@ -173,17 +248,23 @@ def validate_plan(plan_path: Path) -> dict[str, Any]:
     payload = load_json_object(plan_path)
     schema = load_json_object(SCHEMA_PATH)
     try:
-        schema_issues = [
-            _issue(
-                "schema_validation",
-                "/".join(str(part) for part in error.absolute_path) or "<root>",
-                error.message,
-            )
-            for error in sorted(Draft202012Validator(schema).iter_errors(payload), key=lambda item: list(item.absolute_path))
-        ]
+        issues = []
+        for error in Draft202012Validator(schema).iter_errors(payload):
+            parts = error.absolute_path
+            path = "/".join(str(part) for part in parts) or "<root>"
+            issues.append(_issue("schema_validation", path, error.message))
+            # Preserve specific legacy diagnostics without traversing malformed objects.
+            if "results_work_units" in parts and (
+                "assembly_mode" in parts or
+                (error.validator == "required" and "assembly_mode" not in error.instance)
+            ):
+                issues.append(_issue("invalid_results_assembly_mode", path, "Missing or invalid assembly mode."))
+            if "reopen_events" in parts:
+                issues.append(_issue("invalid_reopen_event", path, "Invalid reopen event."))
     except SchemaError as error:
-        schema_issues = [_issue("schema_validation", "<schema>", error.message)]
-    issues = schema_issues + validate_cross_fields(payload)
+        issues = [_issue("schema_validation", "<schema>", error.message)]
+    if not issues:
+        issues = validate_cross_fields(payload)
     return {"result": "valid" if not issues else "structurally_invalid", "issues": issues}
 
 

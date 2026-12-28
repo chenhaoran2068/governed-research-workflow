@@ -6,9 +6,16 @@ entry adapter to the System. The System helps an AI agent identify the task,
 load only relevant workflow guidance, record unknowns, and stop before
 consequential decisions.
 
-Status: v1.21.2 source updates the exact compatible Workspace Framework
-contract to released v0.6.0 at commit
-`9793445a00764c4465a6292a928f50d29a71731b`. It adds no capability and does not invoke the
+Status: v1.22.0 source adds `GRW-CAP-270-01`, a
+[clinical prediction overlay](references/clinical-prediction.md) for eligible
+new and continuing observational work. After navigation the assistant uses
+the relevant checks within ordinary stages, including multi-source and
+dynamic warning tasks. Use the [review order](references/clinical-prediction-review.md)
+only after explicit profile selection. This is not model training, an
+independent scientific review, or authorization to act.
+
+The exact compatible Workspace Framework remains v0.6.0 at commit
+`9793445a00764c4465a6292a928f50d29a71731b`. This source does not invoke the
 Framework placement audit, scan a workspace, read material, create a report,
 or move, archive, delete, rename, or repair a Study root. It retains the
 v1.21.1 convention for a new local Study root:
@@ -16,7 +23,7 @@ v1.21.1 convention for a new local Study root:
 `study_title`, and Framework Research Program identifier remain distinct. The
 source also incorporates the v1.20 Study-status reconciliation
 candidate and extends the existing generic manuscript route with writing and
-linked-review guidance. It adds no new capability identifier, data access,
+linked-review guidance. It adds no data access,
 external action, writer, research executor, or authority transfer. It retains
 the v1.19.1 runtime-packaging correction source, derived from immutable public
 v1.19.0, which places the existing Research Program guidance in the

@@ -6,6 +6,13 @@ context only; it does not declare a current published version. Verify any
 selected public version through its exact annotated tag and matching GitHub
 Release.
 
+## v1.22.0 (clinical prediction within the existing lifecycle)
+
+`GRW-CAP-270-01` adds selective clinical prediction guidance and an
+explicitly selected joint review profile. The profile extends the package
+order and uses versioned review metadata. It adds no background watcher,
+automatic project access, model fitting, clinical deployment or approval.
+
 ## v1.21.2 (Framework v0.6.0 compatibility maintenance source)
 
 This maintenance source updates the System's exact compatible Workspace

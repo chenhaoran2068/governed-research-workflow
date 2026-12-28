@@ -1,7 +1,9 @@
 # Public System Module Index
 
-Status: v1.21.2 source updates only the exact compatible Workspace Framework
-release to v0.6.0. It does not invoke the optional Framework placement audit,
+Status: v1.22.0 source adds a clinical prediction review profile
+(`GRW-CAP-270-01`) and [guidance within the existing stages](../references/clinical-prediction.md).
+The exact compatible Workspace Framework release remains v0.6.0.
+It does not invoke the optional Framework placement audit,
 scan a workspace, write an operational report, or create, move, archive,
 delete, rename, or repair a Study. It retains the v1.21.1 convention for a new
 local Study root and the distinction among the root, Study IDs/titles, and
