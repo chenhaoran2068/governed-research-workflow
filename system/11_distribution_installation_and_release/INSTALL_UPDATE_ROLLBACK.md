@@ -6,13 +6,18 @@ access, or workflow transition.
 
 ## Preconditions
 
+Review [invocation setup](../../references/invocation-setup.md) before
+choosing a location. Installation does not edit host instructions.
+Do not install another copy when an effective installation already exists,
+including a working legacy location. Locate it in the target host first.
+
 - Use an existing exact Git tag and matching GitHub Release, not a mutable
   branch, for a normal installation.
 - Read `CURRENT_RELEASE_STATUS.md` before selecting a tag. A locally retained
   candidate, historical release record, or capability-ledger target is not a
   substitute for the current public installation identity.
 - Use Git and Python 3.11 or later. Python is required only for the optional
-  empty-workspace bootstrap and test commands; the routing documents do not
+  helpers and test commands; the routing documents do not
   grant any execution authority.
 - Keep the package directory separate from real study folders, data,
   manuscripts, credentials, and private records. Do not customize the package
@@ -43,13 +48,16 @@ Standalone means that the package uses only its bundled public resources. It
 does not discover a private workspace, source library, account, or shared
 service.
 
-Install a selected release under Codex's skill directory. On Windows
-PowerShell:
+Example for a fresh Codex user installation in Windows PowerShell. Confirm
+this discovery location in the intended host. Replace the tag first and
+stop on any error. For the optional tests use a separate approved Python
+environment with the dependencies from requirements.txt.
 
 ~~~powershell
-$codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
-$skillRoot = Join-Path $codexHome "skills\governed-research-workflow"
+$skillRoot = Join-Path $HOME ".agents\skills\governed-research-workflow"
+if (Test-Path -LiteralPath $skillRoot) { throw 'Review existing installation first' }
 git clone --branch <selected-reviewed-tag> --depth 1 https://github.com/chenhaoran2068/governed-research-workflow.git $skillRoot
+if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
 Set-Location $skillRoot
 git describe --exact-match --tags HEAD
 python --version
@@ -57,9 +65,9 @@ python -m unittest discover -s tests -v
 ~~~
 
 The caller must replace <selected-reviewed-tag> only with an existing, reviewed
-release tag. In a standalone checkout, the three framework-integration tests
-are expected to skip until the documented exact framework environment variables
-are supplied; this is not evidence of framework-integrated compatibility.
+release tag. In a standalone checkout, report the actual skipped integration
+tests and reasons. Missing Framework settings do not count as evidence of
+framework-integrated compatibility.
 Close and reopen Codex, then begin a new conversation so the installed skill
 metadata can be discovered. The installation does not create a project.
 
@@ -101,7 +109,7 @@ git clone --branch <selected-reviewed-tag> --depth 1 https://github.com/chenhaor
 registered_systems:
   - system_id: governed-research-workflow
     path: Systems/governed-research-workflow
-     system_version: <declared-system-version-from-selected-release-manifest>
+    system_version: <declared-system-version-from-selected-release-manifest>
 ~~~
 
 5. Confirm that the workspace manifest uses workspace_profile:
@@ -112,8 +120,10 @@ registered_systems:
 
 The public integration test is a synthetic contract test. To rerun it from a
 source checkout, set FRAMEWORK_REPOSITORY_ROOT and FRAMEWORK_RELEASE_TAG to
-the exact framework release named by the selected Workflow release notes, then
-run:
+the exact framework release named by the selected Workflow release notes.
+For this source set FRAMEWORK_EXPECTED_COMMIT to its full reviewed commit
+and include the Framework test dependencies in the approved environment.
+Then run:
 
 ~~~
 python -m unittest discover -s tests -v
@@ -124,6 +134,16 @@ not framework_integrated, the registration path is absolute or escapes the
 workspace, the system is not registered exactly once, or optional shared
 services are unavailable. No package behavior may silently repair these
 conditions.
+
+## Verify invocation in either profile
+
+Framework registration is not a host discovery mechanism. Verify the one
+effective Skill first. If unavailable, stop and review supported host
+integration; do not assume a Systems directory is searched. Choose manual,
+workspace or separately approved global instructions. Review the actual
+diff, backup and recovery plan before any write. Follow the
+[fresh conversation checks](../../references/invocation-setup.md#5-test-from-a-fresh-conversation)
+and distinguish text presence from demonstrated use.
 
 ## Update
 
@@ -140,15 +160,15 @@ use a force command. Obtain the next reviewed tag, inspect its release notes
 and compatibility statement, then:
 
 ~~~
-git fetch --tags --prune
-git checkout --detach v0.3.1
+git fetch --no-tags origin refs/tags/<selected-reviewed-tag>:refs/tags/<selected-reviewed-tag>
+git checkout --detach refs/tags/<selected-reviewed-tag>
 git describe --exact-match --tags HEAD
 python -m unittest discover -s tests -v
 ~~~
 
-The literal v0.3.1 is a published annotated tag with a matching GitHub
-Release. For any later version, use it only after the corresponding tag and
-Release exist. For a framework-integrated installation, update the workspace
+Use the same reviewed tag in all three positions. Stop if it conflicts
+with an existing tag. Recheck discovery and routing; do not replace an
+existing policy on upgrade. For a framework-integrated installation, update the workspace
 registered_systems.system_version only after the checkout and validation
 succeed. Never change the framework version or project binding as a side effect
 of a Workflow package update.
@@ -157,6 +177,7 @@ of a Workflow package update.
 
 Rollback means returning only the public package to the previously recorded
 clean tag or commit. It does not erase a project, data, or workspace state.
+Restore host policy separately using the [approved backup procedure](../../references/invocation-setup.md#6-update-or-restore).
 
 ~~~
 git checkout --detach <previous-reviewed-tag-or-commit>

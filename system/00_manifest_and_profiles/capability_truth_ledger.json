@@ -3,9 +3,9 @@
   "ledger_id": "governed-research-workflow-capability-truth-ledger",
   "ledger_status": "release_source_prepared",
   "release_context": {
-    "source_release_version": "v1.22.0",
+    "source_release_version": "v1.23.0",
     "historical_public_baseline": "v1.19.0",
-    "live_release_identity_rule": "This v1.22.0 source extends the v1.21.2 lifecycle with a prediction overlay and joint review profile. Framework v0.6.0 compatibility is unchanged. Only an exact annotated tag and matching GitHub Release verify public availability; installation and C4 are separate."
+    "live_release_identity_rule": "This v1.23.0 source adds optional invocation guidance to v1.22.0. Framework v0.6.0 compatibility is unchanged. Verify an exact annotated tag and matching GitHub Release independently of C4, installation and host behavior."
   },
   "target_claim_scope": "The public_claim_status field records admitted historical scopes, the frozen v1.0.0 public interface contract, and separately tracked versioned source scopes. Admission and source verification are not public availability, a hosted Release, or installed runtime identity; selected-version availability requires a matching immutable tag and GitHub Release. Historical facts are not automatic admissions for later capabilities.",
   "claim_admission_rule": "A capability may be described as admitted for a named release scope only when its record is verified, admitted for that scope, and has an accountable-human approval reference. Admission alone does not prove a local installation, runtime identity, hosted Release, or authorize a future C4 decision.",
@@ -1578,6 +1578,62 @@
       ],
       "contradiction_refusal": "Do not assert profile selection, permission, adequate validation, utility or delivery from a prompt, checklist, structural pass or unconfirmed evidence.",
       "limitations_and_next_action": "Synthetic structural checks only. Human scope and evidence decisions remain separate. Verify exact release, adoption and actual assistant behavior independently."
+    },
+    {
+      "capability_id": "GRW-CAP-280-01",
+      "public_name": "Optional Invocation Setup and Explicit-File Check",
+      "capability_class": "assurance",
+      "implementation_status": "verified",
+      "release_disposition": "admitted",
+      "public_claim_status": "permitted",
+      "promise": "Review optional scoped startup instructions, compare one approved local file against the marked template and verify invocation separately with synthetic prompts.",
+      "non_promise": "No policy editing, instruction discovery, guaranteed invocation, workspace scan, research execution or access grant.",
+      "approval_owner": "accountable_human",
+      "interface": {
+        "status": "present",
+        "paths": [
+          "SKILL.md",
+          "references/invocation-setup.md",
+          "assets/AGENTS.research.template.md",
+          "scripts/verify_startup_instructions.py",
+          "tests/test_invocation_setup.py"
+        ],
+        "identifiers": [
+          "GRW-CAP-280-01",
+          "governed-research-workflow:routing-v1"
+        ]
+      },
+      "profile_scope": "both",
+      "data_and_external_boundary": [
+        "no_data_access",
+        "no_external_service_action"
+      ],
+      "evidence": {
+        "status": "verified",
+        "references": [
+          {
+            "kind": "test",
+            "path": "tests/test_invocation_setup.py",
+            "identifier": "InvocationSetupTests"
+          }
+        ]
+      },
+      "version": {
+        "introduced_version": "v1.23.0",
+        "last_verified_release": null,
+        "target_release": "v1.23.0"
+      },
+      "prior_release_history": [],
+      "approval_reference": "Accountable human approved the optional setup, Framework compatibility review and multilingual documentation scope. Exact C4 is separate.",
+      "claim_surfaces": [
+        "README.md",
+        "ROADMAP.md",
+        "PUBLIC_BOUNDARY.md",
+        "SKILL.md",
+        "references/invocation-setup.md"
+      ],
+      "contradiction_refusal": "Never equate discovery, template text or Framework registration with actual invocation.",
+      "limitations_and_next_action": "Test each host and intended working directory separately; keep activation evidence private."
     }
   ]
 }

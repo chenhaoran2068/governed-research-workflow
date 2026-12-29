@@ -9,6 +9,11 @@ Use this Research System to route and structure research work. Its `SKILL.md`
 is a Codex entry adapter, not a scientific execution engine, clinical decision
 tool, compliance authority, or submission service.
 
+For installation, startup instructions or invocation troubleshooting, use
+[invocation setup](references/invocation-setup.md). Configuration alone is
+not a new Study. Never edit host instructions merely because this Skill
+was installed or called. Invocation is not authorization.
+
 Do not infer missing study facts, create a final scientific conclusion, certify
 compliance, or release or submit material.
 

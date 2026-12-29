@@ -1,6 +1,8 @@
 # Public System Module Index
 
-Status: v1.22.0 source adds a clinical prediction review profile
+Status: v1.23.0 source adds [optional startup guidance](../references/invocation-setup.md)
+(`GRW-CAP-280-01`) and a read-only template check. Hosts control discovery.
+It retains the v1.22.0 clinical prediction review profile
 (`GRW-CAP-270-01`) and [guidance within the existing stages](../references/clinical-prediction.md).
 The exact compatible Workspace Framework release remains v0.6.0.
 It does not invoke the optional Framework placement audit,
