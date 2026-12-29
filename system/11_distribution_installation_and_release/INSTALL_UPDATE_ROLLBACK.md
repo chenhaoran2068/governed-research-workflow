@@ -48,13 +48,17 @@ Standalone means that the package uses only its bundled public resources. It
 does not discover a private workspace, source library, account, or shared
 service.
 
-Example for a fresh Codex user installation in Windows PowerShell. Confirm
-this discovery location in the intended host. Replace the tag first and
+Example for a fresh **standalone** Codex installation in Windows PowerShell.
+For a single project, start at its approved root and use the project path
+below. For user-wide discovery only, replace `$PWD` with `$HOME` after
+confirming support and scope. Do not run both. These are not Framework
+registration paths. Check Git exposure before creating a nested checkout;
+never commit the local install. Replace the tag first and
 stop on any error. For the optional tests use a separate approved Python
 environment with the dependencies from requirements.txt.
 
 ~~~powershell
-$skillRoot = Join-Path $HOME ".agents\skills\governed-research-workflow"
+$skillRoot = Join-Path $PWD ".agents\skills\governed-research-workflow"
 if (Test-Path -LiteralPath $skillRoot) { throw 'Review existing installation first' }
 git clone --branch <selected-reviewed-tag> --depth 1 https://github.com/chenhaoran2068/governed-research-workflow.git $skillRoot
 if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }

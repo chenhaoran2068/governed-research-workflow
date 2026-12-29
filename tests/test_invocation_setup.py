@@ -75,7 +75,8 @@ class InvocationSetupTests(unittest.TestCase):
                       "v1_8_with_specialist_review", "specialist_module_required"):
             self.assertIn("- " + chr(96) + "Route: " + route + chr(96) + "\n", BLOCK)
         guide = (ROOT / "references/invocation-setup.md").read_text(encoding="utf-8")
-        for phrase in ("manual", "Workspace (recommended)", "Global (optional)", "approval",
+        for phrase in ("<approved-project>/.agents/skills/", "Systems/governed-research-workflow/",
+                       "manual", "Workspace (recommended)", "Global (optional)", "approval",
                        "No choice means no write", "backup", "override", "unverified",
                        "nested repositories", "rollback", CHECK.name):
             self.assertIn(phrase, guide)

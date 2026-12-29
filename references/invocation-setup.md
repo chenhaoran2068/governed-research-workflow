@@ -19,6 +19,21 @@ Hosts differ. On a host without a compatible instruction mechanism, offer
 manual use; do not assume it reads Codex files. If it cannot load the Skill
 either, report unsupported and stop. Do not change host policy.
 
+For a new **standalone** Codex project, one possible location is
+`<approved-project>/.agents/skills/governed-research-workflow/SKILL.md`.
+For user-wide discovery the documented alternative is
+`$HOME/.agents/skills/governed-research-workflow/SKILL.md`. Pick one
+supported location, not both. Discovery scope and instruction scope are
+different: a user-visible Skill can still have a project-only rule.
+Verify the entry from the intended directory, including any independent
+repository. A global instruction cannot make a missing Skill available.
+
+For **Framework integration**, keep the registered package under
+`Systems/governed-research-workflow/`. Verify that the host supports
+using that existing entry before proceeding. A manifest does not add it
+to a host's Skill list. If it is absent, stop and report the mismatch.
+Do not copy it, create a link, change permissions or silently switch profiles.
+
 ## 2. Offer three choices and wait
 
 | Choice | What to do | What to verify |
