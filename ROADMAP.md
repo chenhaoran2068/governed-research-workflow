@@ -6,6 +6,13 @@ context only; it does not declare a current published version. Verify any
 selected public version through its exact annotated tag and matching GitHub
 Release.
 
+## v1.23.0 (optional invocation setup)
+
+`GRW-CAP-280-01` separates installation, discovery, manual use and tested
+ordinary-language routing. The [setup guide](references/invocation-setup.md)
+covers scope, preservation, fresh-session checks and rollback. No installer,
+host mutation, workspace discovery or universal trigger guarantee is added.
+
 ## v1.22.0 (clinical prediction within the existing lifecycle)
 
 `GRW-CAP-270-01` adds selective clinical prediction guidance and an

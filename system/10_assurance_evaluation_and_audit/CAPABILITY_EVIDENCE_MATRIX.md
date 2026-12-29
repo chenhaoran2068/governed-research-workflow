@@ -12,6 +12,7 @@ those records to expected evidence; it is not a competing capability ledger.
 
 | Capability ID | Target state | Minimum current evidence | Release limitation |
 | --- | --- | --- | --- |
+| `GRW-CAP-280-01` | Scoped invocation guidance | `tests/test_invocation_setup.py`: inert block, refusal, no mutation, scope and controls | No claim of host loading, model behavior or permission to change policy. |
 | `GRW-CAP-031-01` | Admitted future-release scope | Existing routing boundary plus structural tests | Does not determine research, clinical, ethics, compliance, or publication facts; no current public release claim. |
 | `GRW-CAP-031-02` | Admitted future-release scope | Bootstrap positive and refusal tests | No data import, overwrite, state advance, or research-work authorization. |
 | `GRW-CAP-031-03` | Admitted future-release scope | Exact framework-tag integration test | Does not imply universal compatibility. |

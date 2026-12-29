@@ -1,3 +1,4 @@
+# v1.23.0 adds optional startup guidance and a read-only block check.
 # v1.22.0 adds bounded clinical prediction guidance and review metadata.
 # v1.21.2 updated only the exact compatible Framework release from v0.5.0 to
 # v0.6.0. It does not add a capability, invoke the Framework audit, scan a
@@ -28,7 +29,7 @@
 # exactly 0.6.0 and is not a compatibility range.
 manifest_schema_version: 1
 system_id: governed-research-workflow
-system_version: 1.22.0
+system_version: 1.23.0
 system_role: governed-research-and-manuscript-orchestration
 entry_point: SKILL.md
 supported_profiles:

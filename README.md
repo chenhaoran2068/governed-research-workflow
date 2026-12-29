@@ -6,7 +6,14 @@ entry adapter to the System. The System helps an AI agent identify the task,
 load only relevant workflow guidance, record unknowns, and stop before
 consequential decisions.
 
-Status: v1.22.0 source adds `GRW-CAP-270-01`, a
+Status: v1.23.0 source adds [optional startup guidance](references/invocation-setup.md)
+(`GRW-CAP-280-01`). **Downloading does not configure automatic use.** First
+verify discovery and try `$governed-research-workflow` explicitly. To request
+ordinary-language routing, review the [template](assets/AGENTS.research.template.md)
+for the intended project. A global change is optional and requires separate
+consent. The read-only check verifies text, not invocation.
+
+The v1.22.0 scope includes `GRW-CAP-270-01`, a
 [clinical prediction overlay](references/clinical-prediction.md) for eligible
 new and continuing observational work. After navigation the assistant uses
 the relevant checks within ordinary stages, including multi-source and

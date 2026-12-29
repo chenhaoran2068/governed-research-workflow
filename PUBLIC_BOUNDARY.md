@@ -1,5 +1,13 @@
 # Public Boundary
 
+## Invocation Setup
+
+`GRW-CAP-280-01` supplies a generic optional template, review procedure,
+fictional checks and an explicit-file text comparison. No installed user
+file, conversation, real workspace, backup or account information belongs
+in this package. Do not submit these to support a setup claim. A matching
+block is not proof of selection. No file is installed or changed by the check.
+
 ## Clinical Prediction
 
 `GRW-CAP-270-01` provides original, general guidance, publication pointers,
